@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nosso Time Poético</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo"><a href="index.html">Nosso Time Poético</a></div>
+      <nav>
+        <a href="catarina.html">Catarina</a>
+        <a href="fernanda.html">Fernanda</a>
+        <a href="amanda.html">Amanda</a>
+        <a href="leonardo.html">Leonardo</a>
+        <a href="pedro.html">Pedro</a>
+        <a href="vitoria.html">Vitória</a>
+        <a href="larissa.html">Larissa</a>
+        <a href="andressa.html">Andressa</a>
+        <a href="stephanie.html">Stephanie</a>
+      </nav>
+    </header>
+
+    <!-- SLIDESHOW -->
+    <div class="slideshow-container">
+      <div class="slides active"><img src="fotos/time1.jpg" alt="Time" /></div>
+      <div class="slides"><img src="fotos/time2.jpg" alt="Time" /></div>
+      <div class="slides"><img src="fotos/time3.jpg" alt="Time" /></div>
+      <div class="slides"><img src="fotos/time4.jpg" alt="Time" /></div>
+    </div>
+
+    <!-- TEXTO DE BOAS-VINDAS -->
+    <div class="texto-time">
+      <h2>Bem-vindos ao nosso universo poético!</h2>
+      <p>
+        <br />
+        Um dia desses, em uma das muitas despedidas pelas quais passei aqui na
+        Ipiranga, disseram que o mais importante que levamos do que a gente vive
+        na empresa são os vínculos que criamos com as pessoas que fazem parte do
+        nosso dia a dia. Na hora achei bobo... Mas a cada dia que passa, levando
+        em consideração que não sou apaixonado por nada que entrego, acredito
+        mais que as coisas que vivemos juntos e a oportunidade de ter conhecido
+        e convivido com cada um de vocês são definitivamente a melhor coisa que
+        levo daqui.
+        <br />
+
+        <br />
+        Sem muita enrolação, essa página é só uma singela homenagem de tudo que
+        passamos esse ano. Tentei colocar um pouco de quem vocês são e um pouco
+        de como eu enxergo de vocês em cada página. Espero que gostem!
+        <br />
+      </p>
+
+      <p></p>
+    </div>
+
+    <!-- ÁUDIO DE FUNDO (funciona em todos os navegadores 2025) -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="musicas/index.mp3" type="audio/mpeg" />
+      <!-- <source src="musicas/index.ogg" type="audio/ogg" /> -->
+    </audio>
+
+    <!-- Script do slideshow + autoplay seguro do áudio -->
+    <script src="js/slideshow.js"></script>
+    <script>
+      const music = document.getElementById("bgMusic");
+
+      function tentarTocar() {
+        music.play().catch(() => {
+          // Se o navegador bloquear, espera o primeiro clique/toque
+          const iniciar = () => {
+            music.play();
+            document.body.removeEventListener("click", iniciar);
+            document.body.removeEventListener("touchstart", iniciar);
+          };
+          document.body.addEventListener("click", iniciar, { once: true });
+          document.body.addEventListener("touchstart", iniciar, { once: true });
+        });
+      }
+
+      // Tenta tocar assim que a página carrega
+      window.addEventListener("load", tentarTocar);
+    </script>
+  </body>
+</html>

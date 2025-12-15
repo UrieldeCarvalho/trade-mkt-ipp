@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fernanda - Nosso Time Poético</title>
+    <link rel="stylesheet" href="css/style.css" />
+
+    <style>
+      /* FUNDO DE PRAIA FIXO + EFEITO PARALLAX LEVE */
+      body {
+        background: url("fotos/fundo-viagens.jpg") no-repeat center center fixed;
+        background-size: cover;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      /* Camada semi-transparente por cima da praia pra texto ficar legível */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(
+          255,
+          248,
+          240,
+          0.7
+        ); /* bege clarinho com transparência */
+        z-index: -1;
+      }
+
+      /* Título com fundo mais escuro pra destacar na praia */
+      .titulo-praia {
+        background: rgba(255, 248, 240, 0.92);
+        padding: 100px 20px 60px;
+        margin: -20px auto 40px;
+        max-width: 1000px;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="logo"><a href="index.html">Nosso Time Poético</a></div>
+      <nav>
+        <a href="catarina.html">Catarina</a>
+        <a href="fernanda.html">Fernanda</a>
+        <a href="amanda.html">Amanda</a>
+        <a href="leonardo.html">Leonardo</a>
+        <a href="pedro.html">Pedro</a>
+        <a href="vitoria.html">Vitória</a>
+        <a href="larissa.html">Larissa</a>
+        <a href="andressa.html">Andressa</a>
+        <a href="stephanie.html">Stephanie</a>
+      </nav>
+    </header>
+
+    <!-- TÍTULO COM FUNDO DE PRAIA -->
+    <div class="titulo-praia" style="text-align: center">
+      <h1
+        style="
+          font-size: 3.8rem;
+          color: #2c3e50;
+          margin: 0;
+          font-family: 'Playfair Display', serif;
+        "
+      >
+        Leo
+      </h1>
+      <p
+        style="
+          font-size: 1.5rem;
+          color: #8b5a2b;
+          margin-top: 12px;
+          font-style: italic;
+        "
+      >
+        onde o mar encontra a poesia
+      </p>
+    </div>
+
+    <main style="max-width: 900px; margin: 0 auto 60px; padding: 20px">
+      <div class="slideshow-container">
+        <div class="slides active">
+          <img src="fotos/fernanda1.jpg" alt="Fernanda" />
+        </div>
+        <div class="slides">
+          <img src="fotos/fernanda2.jpg" alt="Fernanda" />
+        </div>
+        <div class="slides">
+          <img src="fotos/fernanda3.jpg" alt="Fernanda" />
+        </div>
+        <div class="slides">
+          <img src="fotos/fernanda4.jpg" alt="Fernanda" />
+        </div>
+      </div>
+
+      <section>
+        <h2>Poema de Referência</h2>
+        <p style="margin-bottom: 30px">
+          Leve é o pássaro:<br />
+          e a sua sombra voante,<br />
+          mais leve.
+        </p>
+
+        <p style="margin-bottom: 30px">
+          E a cascata aérea<br />
+          de sua garganta,<br />
+          mais leve.
+        </p>
+
+        <p style="margin-bottom: 30px">
+          E o que se lembra, ouvindo-se<br />
+          deslizar seu canto,<br />
+          mais leve.
+        </p>
+
+        <p style="margin-bottom: 30px">
+          E o desejo rápido<br />
+          desse mais antigo instante,<br />
+          mais leve.
+        </p>
+
+        <p style="margin-bottom: 30px">
+          E a fuga invisível<br />
+          do amargo passante,<br />
+          mais leve.
+        </p>
+      </section>
+
+      <section>
+        <h2>Minha Poesia</h2>
+        <p class="poema poema-autoral">
+          (coloque aqui a poesia escrita pela Fernanda)
+        </p>
+      </section>
+
+      <section>
+        <h2>Um pouco sobre mim</h2>
+        <p>(texto pessoal da Fernanda)</p>
+      </section>
+    </main>
+
+    <!-- ÁUDIO -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="musicas/fernanda.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="js/slideshow.js"></script>
+    <script>
+      const music = document.getElementById("bgMusic");
+      function tentarTocar() {
+        music.play().catch(() => {
+          const iniciar = () => music.play();
+          document.body.addEventListener("click", iniciar, { once: true });
+          document.body.addEventListener("touchstart", iniciar, { once: true });
+        });
+      }
+      window.addEventListener("load", tentarTocar);
+    </script>
+  </body>
+</html>
